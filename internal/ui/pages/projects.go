@@ -105,10 +105,14 @@ func (m ProjectsModel) View() string {
 			itemStyle = styles.ListItem
 		}
 
+		// Wrap the short description and tech stack
+		wrappedDesc := styles.WrapText(project.ShortDesc, m.width)
+		wrappedTech := styles.WrapText(strings.Join(project.Tech, ", "), m.width)
+		
 		projectText := fmt.Sprintf("%s\n  %s\n  Tech: %s",
 			project.Title,
-			project.ShortDesc,
-			strings.Join(project.Tech, ", "))
+			wrappedDesc,
+			wrappedTech)
 
 		projectItems = append(projectItems, itemStyle.Render(projectText))
 	}

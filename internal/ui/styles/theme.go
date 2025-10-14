@@ -2,6 +2,7 @@ package styles
 
 import (
 	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/reflow/wordwrap"
 )
 
 // Color palette following terminal.shop aesthetic
@@ -142,4 +143,24 @@ func CreateBox(content string) string {
 // CenterContent centers content both horizontally and vertically
 func CenterContent(content string, width, height int) string {
 	return lipgloss.Place(width, height, lipgloss.Center, lipgloss.Center, content)
+}
+
+// WrapText wraps text to fit within the specified width, accounting for container padding
+// It calculates the effective width by subtracting PageContainer padding (4 chars total)
+// and respecting the MaxWidth limit of 120 characters
+func WrapText(text string, terminalWidth int) string {
+	// Calculate effective width: min(terminalWidth - padding, MaxWidth - padding)
+	// PageContainer has 2 padding on each side = 4 total
+	// MaxWidth is 120, so effective max is 116
+	effectiveWidth := terminalWidth - 4
+	if effectiveWidth > 116 {
+		effectiveWidth = 116
+	}
+	
+	// Ensure minimum width for readability
+	if effectiveWidth < 20 {
+		effectiveWidth = 20
+	}
+	
+	return wordwrap.String(text, effectiveWidth)
 }

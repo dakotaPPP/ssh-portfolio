@@ -80,17 +80,20 @@ func (m ProjectDetailModel) View() string {
 
 	// Short description
 	sections = append(sections, styles.Subtitle.Render("Description:"))
-	sections = append(sections, styles.Body.Render(m.project.ShortDesc))
+	wrappedShortDesc := styles.WrapText(m.project.ShortDesc, m.width)
+	sections = append(sections, styles.Body.Render(wrappedShortDesc))
 
 	// Full details
 	sections = append(sections, styles.Subtitle.Render("Details:"))
-	sections = append(sections, styles.Body.Render(m.project.Details))
+	wrappedDetails := styles.WrapText(m.project.Details, m.width)
+	sections = append(sections, styles.Body.Render(wrappedDetails))
 
 	// Technology stack
 	if len(m.project.Tech) > 0 {
 		sections = append(sections, styles.Subtitle.Render("Technology Stack:"))
 		techList := strings.Join(m.project.Tech, ", ")
-		sections = append(sections, styles.Body.Render(techList))
+		wrappedTechList := styles.WrapText(techList, m.width)
+		sections = append(sections, styles.Body.Render(wrappedTechList))
 	}
 
 	// Links

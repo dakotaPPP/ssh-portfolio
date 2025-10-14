@@ -81,7 +81,9 @@ collaborations, or just having a chat about technology!
 Feel free to reach out via email or LinkedIn.
 `
 
-	sections = append(sections, styles.Body.Render(additionalInfo))
+	// Wrap the additional info
+	wrappedAdditionalInfo := styles.WrapText(additionalInfo, m.width)
+	sections = append(sections, styles.Body.Render(wrappedAdditionalInfo))
 
 	// Instructions
 	instructions := styles.HelpText.Render("Esc to go back to home")

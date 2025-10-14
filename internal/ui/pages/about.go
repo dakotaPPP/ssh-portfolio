@@ -103,11 +103,15 @@ func (m AboutModel) View() string {
 			text := strings.TrimSpace(strings.TrimPrefix(line, "-*"))
 			// Parse bold text in list items
 			text = parseBoldText(text)
-			formattedLines = append(formattedLines, "  • "+styles.Body.Render(text))
+			// Wrap the text before rendering
+			wrappedText := styles.WrapText(text, m.width)
+			formattedLines = append(formattedLines, "  • "+styles.Body.Render(wrappedText))
 		} else {
 			// Regular text - parse bold text
 			text := parseBoldText(line)
-			formattedLines = append(formattedLines, styles.Body.Render(text))
+			// Wrap the text before rendering
+			wrappedText := styles.WrapText(text, m.width)
+			formattedLines = append(formattedLines, styles.Body.Render(wrappedText))
 		}
 	}
 
@@ -136,7 +140,7 @@ func parseBoldText(text string) string {
 	for i, part := range parts {
 		if i%2 == 1 {
 			// Odd indices are bold text
-			result = append(result, styles.Body.Copy().Bold(true).Render(part))
+			result = append(result, styles.Body.Bold(true).Render(part))
 		} else {
 			// Even indices are regular text
 			result = append(result, part)

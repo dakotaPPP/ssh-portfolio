@@ -73,6 +73,9 @@ This terminal-based portfolio showcases my projects, experience, and skills.
 Navigate using the commands below or press Tab to cycle through pages.
 `
 
+	// Wrap the welcome message
+	wrappedWelcome := styles.WrapText(welcome, m.width)
+
 	// Navigation instructions
 	navigation := `
 Navigation Commands:
@@ -89,7 +92,7 @@ Navigation Commands:
 	sections := []string{
 		styles.ASCIIArt.Render(asciiArt),
 		styles.Title.Render("Welcome!"),
-		styles.Body.Render(welcome),
+		styles.Body.Render(wrappedWelcome),
 		styles.Subtitle.Render("Quick Navigation:"),
 		styles.Body.Render(navigation),
 	}
