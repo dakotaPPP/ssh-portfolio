@@ -3,8 +3,9 @@ package pages
 import (
 	"strings"
 
-	"github.com/charmbracelet/bubbletea"
 	"ssh-portfolio/internal/ui/styles"
+
+	tea "github.com/charmbracelet/bubbletea"
 )
 
 // HomeModel represents the home page model
@@ -38,7 +39,7 @@ func (m HomeModel) View() string {
 	if m.width == 0 || m.height == 0 {
 		return "Loading..."
 	}
-	
+
 	// ASCII Art Banner
 	asciiArt := `
     ██████╗  █████╗ ██╗  ██╗ ██████╗ ████████╗ █████╗ 
@@ -55,7 +56,7 @@ func (m HomeModel) View() string {
     ██║     ╚██████╔╝╚██████╔╝██║ ╚████║██████╔╝
     ╚═╝      ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚═════╝ 
 `
-	
+
 	// Welcome message
 	welcome := `
 Welcome to my SSH portfolio!
@@ -66,7 +67,7 @@ with a passion for cybersecurity, cloud computing, and full-stack development.
 This terminal-based portfolio showcases my projects, experience, and skills.
 Navigate using the commands below or press Tab to cycle through pages.
 `
-	
+
 	// Navigation instructions
 	navigation := `
 Navigation Commands:
@@ -78,7 +79,7 @@ Navigation Commands:
   Tab - Cycle through pages
   Esc - Return to home
 `
-	
+
 	// Combine all sections
 	sections := []string{
 		styles.ASCIIArt.Render(asciiArt),
@@ -87,12 +88,9 @@ Navigation Commands:
 		styles.Subtitle.Render("Quick Navigation:"),
 		styles.Body.Render(navigation),
 	}
-	
+
 	content := strings.Join(sections, "\n")
-	
+
 	// Center the content
-	return styles.PageContainer.
-		Width(m.width).
-		Height(m.height).
-		Render(content)
+	return styles.PageContainer.Render(content)
 }

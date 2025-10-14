@@ -4,15 +4,16 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/bubbletea"
 	"ssh-portfolio/internal/data"
 	"ssh-portfolio/internal/ui/styles"
+
+	tea "github.com/charmbracelet/bubbletea"
 )
 
 // ContactModel represents the contact page model
 type ContactModel struct {
-	width     int
-	height    int
+	width       int
+	height      int
 	contactInfo map[string]string
 }
 
@@ -43,35 +44,35 @@ func (m ContactModel) View() string {
 	if m.width == 0 || m.height == 0 {
 		return "Loading..."
 	}
-	
+
 	// Header
 	header := styles.Header.Render("Contact Information")
-	
+
 	// Contact details
 	var sections []string
-	
+
 	// Name
 	sections = append(sections, styles.Title.Render(m.contactInfo["name"]))
-	
+
 	// Contact information
 	contactItems := []string{
 		fmt.Sprintf("📧 Email: %s", m.contactInfo["email"]),
 		fmt.Sprintf("📱 Phone: %s", m.contactInfo["phone"]),
 		fmt.Sprintf("📍 Location: %s", m.contactInfo["location"]),
 	}
-	
+
 	sections = append(sections, styles.Subtitle.Render("Contact Details:"))
 	sections = append(sections, strings.Join(contactItems, "\n"))
-	
+
 	// Social links
 	socialItems := []string{
 		fmt.Sprintf("💼 LinkedIn: %s", styles.Link.Render(m.contactInfo["linkedin"])),
 		fmt.Sprintf("🐙 GitHub: %s", styles.Link.Render(m.contactInfo["github"])),
 	}
-	
+
 	sections = append(sections, styles.Subtitle.Render("Social Links:"))
 	sections = append(sections, strings.Join(socialItems, "\n"))
-	
+
 	// Additional info
 	additionalInfo := `
 I'm always interested in discussing new opportunities, 
@@ -79,18 +80,15 @@ collaborations, or just having a chat about technology!
 
 Feel free to reach out via email or LinkedIn.
 `
-	
+
 	sections = append(sections, styles.Body.Render(additionalInfo))
-	
+
 	// Instructions
 	instructions := styles.HelpText.Render("Esc to go back to home")
-	
+
 	// Combine sections
 	content := strings.Join(sections, "\n\n")
 	fullContent := strings.Join([]string{header, content, instructions}, "\n\n")
-	
-	return styles.PageContainer.
-		Width(m.width).
-		Height(m.height).
-		Render(fullContent)
+
+	return styles.PageContainer.Render(fullContent)
 }

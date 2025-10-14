@@ -6,18 +6,19 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/bubbletea"
 	"ssh-portfolio/internal/data"
 	"ssh-portfolio/internal/ui/styles"
+
+	tea "github.com/charmbracelet/bubbletea"
 )
 
 // AboutModel represents the about/resume page model
 type AboutModel struct {
-	width     int
-	height    int
-	content   string
-	loading   bool
-	error     string
+	width   int
+	height  int
+	content string
+	loading bool
+	error   string
 }
 
 // NewAboutModel creates a new about model
@@ -44,16 +45,16 @@ func (m AboutModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width = msg.Width
 		m.height = msg.Height
-		
+
 	case contentLoadedMsg:
 		m.content = msg.content
 		m.loading = false
-		
+
 	case errorMsg:
 		m.error = string(msg)
 		m.loading = false
 	}
-	
+
 	return m, nil
 }
 
@@ -62,35 +63,29 @@ func (m AboutModel) View() string {
 	if m.width == 0 || m.height == 0 {
 		return "Loading..."
 	}
-	
+
 	if m.loading {
-		return styles.PageContainer.
-			Width(m.width).
-			Height(m.height).
-			Render("Loading resume...")
+		return styles.PageContainer.Render("Loading resume...")
 	}
-	
+
 	if m.error != "" {
-		return styles.PageContainer.
-			Width(m.width).
-			Height(m.height).
-			Render(fmt.Sprintf("Error loading resume: %s", m.error))
+		return styles.PageContainer.Render(fmt.Sprintf("Error loading resume: %s", m.error))
 	}
-	
+
 	// Header
 	header := styles.Header.Render("About Me")
-	
+
 	// Content with proper formatting
 	lines := strings.Split(m.content, "\n")
 	var formattedLines []string
-	
+
 	for _, line := range lines {
 		line = strings.TrimSpace(line)
 		if line == "" {
 			formattedLines = append(formattedLines, "")
 			continue
 		}
-		
+
 		// Format headers
 		if strings.HasPrefix(line, "#") {
 			level := strings.Count(line, "#")
@@ -112,23 +107,19 @@ func (m AboutModel) View() string {
 			formattedLines = append(formattedLines, styles.Body.Render(line))
 		}
 	}
-	
+
 	content := strings.Join(formattedLines, "\n")
-	
+
 	// Instructions
 	instructions := styles.HelpText.Render("Esc to go back to home")
-	
+
 	// Combine sections
 	fullContent := strings.Join([]string{header, content, instructions}, "\n\n")
-	
-	return styles.PageContainer.
-		Width(m.width).
-		Height(m.height).
-		Render(fullContent)
+
+	return styles.PageContainer.Render(fullContent)
 }
 
 // Messages
 type contentLoadedMsg struct {
 	content string
 }
-

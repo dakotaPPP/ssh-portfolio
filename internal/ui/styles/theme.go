@@ -9,16 +9,16 @@ var (
 	// Background colors
 	Background = lipgloss.Color("#171717") // Near-black base
 	Border     = lipgloss.Color("#333333") // Dark gray borders
-	
+
 	// Text colors
 	TextPrimary = lipgloss.Color("#D0D0D0") // Soft white text
 	TextMuted   = lipgloss.Color("#888888") // Muted text
-	
+
 	// Accent colors
-	Accent     = lipgloss.Color("#38B2AC") // Teal for highlights
-	Success    = lipgloss.Color("#2ECC71") // Green for links/success
-	Warning    = lipgloss.Color("#F39C12") // Orange for warnings
-	Error      = lipgloss.Color("#E74C3C") // Red for errors
+	Accent  = lipgloss.Color("#38B2AC") // Teal for highlights
+	Success = lipgloss.Color("#2ECC71") // Green for links/success
+	Warning = lipgloss.Color("#F39C12") // Orange for warnings
+	Error   = lipgloss.Color("#E74C3C") // Red for errors
 )
 
 // Base styles
@@ -56,8 +56,8 @@ var (
 
 	// List styles
 	ListItem = lipgloss.NewStyle().
-		Foreground(TextPrimary).
-		Padding(0, 1)
+			Foreground(TextPrimary).
+			Padding(0, 1)
 
 	ListItemActive = lipgloss.NewStyle().
 			Foreground(Background).
@@ -77,13 +77,13 @@ var (
 			Foreground(Warning)
 
 	ErrorText = lipgloss.NewStyle().
-		Foreground(Error)
+			Foreground(Error)
 
 	// ASCII art style
 	ASCIIArt = lipgloss.NewStyle().
-		Foreground(Accent).
-		Align(lipgloss.Center).
-		MarginBottom(2)
+			Foreground(Accent).
+			Align(lipgloss.Center).
+			MarginBottom(2)
 )
 
 // Layout helpers
@@ -91,7 +91,7 @@ var (
 	// Page layout
 	PageContainer = lipgloss.NewStyle().
 			Padding(1, 2).
-			MaxWidth(80).
+			MaxWidth(120).
 			Align(lipgloss.Center)
 
 	// Header styles
@@ -109,8 +109,8 @@ var (
 
 	// Help text
 	HelpText = lipgloss.NewStyle().
-		Foreground(TextMuted).
-		Italic(true)
+			Foreground(TextMuted).
+			Italic(true)
 )
 
 // Utility functions
