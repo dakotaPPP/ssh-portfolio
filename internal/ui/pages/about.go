@@ -33,9 +33,9 @@ func (m AboutModel) Init() tea.Cmd {
 	return func() tea.Msg {
 		content, err := data.LoadAbout()
 		if err != nil {
-			return errorMsg(err.Error())
+			return ErrorMsg(err.Error())
 		}
-		return contentLoadedMsg{content}
+		return ContentLoadedMsg{content}
 	}
 }
 
@@ -46,11 +46,11 @@ func (m AboutModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.width = msg.Width
 		m.height = msg.Height
 
-	case contentLoadedMsg:
+	case ContentLoadedMsg:
 		m.content = msg.content
 		m.loading = false
 
-	case errorMsg:
+	case ErrorMsg:
 		m.error = string(msg)
 		m.loading = false
 	}
@@ -120,6 +120,6 @@ func (m AboutModel) View() string {
 }
 
 // Messages
-type contentLoadedMsg struct {
+type ContentLoadedMsg struct {
 	content string
 }

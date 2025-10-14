@@ -94,6 +94,31 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			// Handle any commands from contact model
 		}
 
+	case pages.ProjectsLoadedMsg:
+		// Forward the message to the projects model
+		projectsModel, cmd := m.projectsModel.Update(msg)
+		m.projectsModel = projectsModel.(pages.ProjectsModel)
+		return m, cmd
+
+	case pages.ContentLoadedMsg:
+		// Forward the message to the about model
+		aboutModel, cmd := m.aboutModel.Update(msg)
+		m.aboutModel = aboutModel.(pages.AboutModel)
+		return m, cmd
+
+	case pages.ErrorMsg:
+		// Forward error messages to the appropriate model based on current page
+		switch m.currentPage {
+		case ProjectsPage:
+			projectsModel, cmd := m.projectsModel.Update(msg)
+			m.projectsModel = projectsModel.(pages.ProjectsModel)
+			return m, cmd
+		case AboutPage:
+			aboutModel, cmd := m.aboutModel.Update(msg)
+			m.aboutModel = aboutModel.(pages.AboutModel)
+			return m, cmd
+		}
+
 	case tea.KeyMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":
@@ -105,14 +130,12 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, cmd
 		case "p":
 			m.currentPage = ProjectsPage
-			projectsModel, cmd := m.projectsModel.Update(msg)
-			m.projectsModel = projectsModel.(pages.ProjectsModel)
-			return m, cmd
+			// Call Init to trigger data loading
+			return m, m.projectsModel.Init()
 		case "a":
 			m.currentPage = AboutPage
-			aboutModel, cmd := m.aboutModel.Update(msg)
-			m.aboutModel = aboutModel.(pages.AboutModel)
-			return m, cmd
+			// Call Init to trigger data loading
+			return m, m.aboutModel.Init()
 		case "c":
 			m.currentPage = ContactPage
 			contactModel, cmd := m.contactModel.Update(msg)

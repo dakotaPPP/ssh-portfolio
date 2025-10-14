@@ -35,9 +35,9 @@ func (m ProjectsModel) Init() tea.Cmd {
 	return func() tea.Msg {
 		projects, err := data.LoadProjects()
 		if err != nil {
-			return errorMsg(err.Error())
+			return ErrorMsg(err.Error())
 		}
-		return projectsLoadedMsg{projects}
+		return ProjectsLoadedMsg{projects}
 	}
 }
 
@@ -48,11 +48,11 @@ func (m ProjectsModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.width = msg.Width
 		m.height = msg.Height
 
-	case projectsLoadedMsg:
+	case ProjectsLoadedMsg:
 		m.projects = msg.projects
 		m.loading = false
 
-	case errorMsg:
+	case ErrorMsg:
 		m.error = string(msg)
 		m.loading = false
 
@@ -137,6 +137,6 @@ func (m ProjectsModel) SelectedProject() *data.Project {
 }
 
 // Messages
-type projectsLoadedMsg struct {
+type ProjectsLoadedMsg struct {
 	projects []data.Project
 }

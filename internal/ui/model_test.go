@@ -227,6 +227,7 @@ func TestModelRenderFooter(t *testing.T) {
 			if activeItem == regularItem && tt.currentPage != ProjectsPage {
 				t.Errorf("Active item %q should have different styling than regular items", tt.expectedActive)
 			}
+
 		})
 	}
 }
