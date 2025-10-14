@@ -96,6 +96,10 @@ Navigation Commands:
 
 	content := strings.Join(sections, "\n")
 
-	// Center the content
-	return styles.PageContainer.Render(content)
+	// Center the content vertically and horizontally
+	contentHeight := m.height - 3 // Reserve space for footer
+	if contentHeight < 1 {
+		contentHeight = 1
+	}
+	return styles.CenterContent(styles.PageContainer.Render(content), m.width, contentHeight)
 }

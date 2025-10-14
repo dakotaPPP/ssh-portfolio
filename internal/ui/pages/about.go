@@ -101,10 +101,13 @@ func (m AboutModel) View() string {
 		} else if strings.HasPrefix(line, "-") || strings.HasPrefix(line, "*") {
 			// Format list items
 			text := strings.TrimSpace(strings.TrimPrefix(line, "-*"))
+			// Parse bold text in list items
+			text = parseBoldText(text)
 			formattedLines = append(formattedLines, "  • "+styles.Body.Render(text))
 		} else {
-			// Regular text
-			formattedLines = append(formattedLines, styles.Body.Render(line))
+			// Regular text - parse bold text
+			text := parseBoldText(line)
+			formattedLines = append(formattedLines, styles.Body.Render(text))
 		}
 	}
 
@@ -116,7 +119,31 @@ func (m AboutModel) View() string {
 	// Combine sections
 	fullContent := strings.Join([]string{header, content, instructions}, "\n\n")
 
-	return styles.PageContainer.Render(fullContent)
+	// Center the content vertically and horizontally
+	contentHeight := m.height - 3 // Reserve space for footer
+	if contentHeight < 1 {
+		contentHeight = 1
+	}
+	return styles.CenterContent(styles.PageContainer.Render(fullContent), m.width, contentHeight)
+}
+
+// parseBoldText parses markdown bold text (**text**) and applies lipgloss Bold style
+func parseBoldText(text string) string {
+	// Simple bold text parsing for **text** patterns
+	parts := strings.Split(text, "**")
+	var result []string
+
+	for i, part := range parts {
+		if i%2 == 1 {
+			// Odd indices are bold text
+			result = append(result, styles.Body.Copy().Bold(true).Render(part))
+		} else {
+			// Even indices are regular text
+			result = append(result, part)
+		}
+	}
+
+	return strings.Join(result, "")
 }
 
 // Messages

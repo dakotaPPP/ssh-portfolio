@@ -73,7 +73,7 @@ func (m ProjectDetailModel) View() string {
 	}
 
 	// Header
-	_ = styles.Header.Render(m.project.Title)
+	header := styles.Header.Render(m.project.Title)
 
 	// Project details
 	var sections []string
@@ -109,7 +109,12 @@ func (m ProjectDetailModel) View() string {
 
 	// Combine all sections
 	content := strings.Join(sections, "\n\n")
-	content = strings.Join([]string{content, instructions}, "\n\n")
+	fullContent := strings.Join([]string{header, content, instructions}, "\n\n")
 
-	return styles.PageContainer.Render(content)
+	// Center the content vertically and horizontally
+	contentHeight := m.height - 3 // Reserve space for footer
+	if contentHeight < 1 {
+		contentHeight = 1
+	}
+	return styles.CenterContent(styles.PageContainer.Render(fullContent), m.width, contentHeight)
 }

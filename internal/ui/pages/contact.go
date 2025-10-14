@@ -90,5 +90,10 @@ Feel free to reach out via email or LinkedIn.
 	content := strings.Join(sections, "\n\n")
 	fullContent := strings.Join([]string{header, content, instructions}, "\n\n")
 
-	return styles.PageContainer.Render(fullContent)
+	// Center the content vertically and horizontally
+	contentHeight := m.height - 3 // Reserve space for footer
+	if contentHeight < 1 {
+		contentHeight = 1
+	}
+	return styles.CenterContent(styles.PageContainer.Render(fullContent), m.width, contentHeight)
 }

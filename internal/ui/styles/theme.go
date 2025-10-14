@@ -92,7 +92,7 @@ var (
 	PageContainer = lipgloss.NewStyle().
 			Padding(1, 2).
 			MaxWidth(120).
-			Align(lipgloss.Center)
+			Align(lipgloss.Left)
 
 	// Header styles
 	Header = lipgloss.NewStyle().
@@ -137,4 +137,9 @@ func CreateBox(content string) string {
 		Background(Background).
 		Foreground(TextPrimary).
 		Render(content)
+}
+
+// CenterContent centers content both horizontally and vertically
+func CenterContent(content string, width, height int) string {
+	return lipgloss.Place(width, height, lipgloss.Center, lipgloss.Center, content)
 }
