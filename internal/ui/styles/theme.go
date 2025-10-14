@@ -15,7 +15,7 @@ var (
 	TextMuted   = lipgloss.Color("#888888") // Muted text
 
 	// Accent colors
-	Accent  = lipgloss.Color("#38B2AC") // Teal for highlights
+	Accent  = lipgloss.Color("#568259") // Teal for highlights
 	Success = lipgloss.Color("#2ECC71") // Green for links/success
 	Warning = lipgloss.Color("#F39C12") // Orange for warnings
 	Error   = lipgloss.Color("#E74C3C") // Red for errors
