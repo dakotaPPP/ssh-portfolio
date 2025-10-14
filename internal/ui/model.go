@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/charmbracelet/bubbletea"
@@ -62,11 +61,16 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.height = msg.Height
 		
 		// Update all page models with new dimensions
-		m.homeModel, _ = m.homeModel.Update(msg)
-		m.projectsModel, _ = m.projectsModel.Update(msg)
-		m.projectDetailModel, _ = m.projectDetailModel.Update(msg)
-		m.aboutModel, _ = m.aboutModel.Update(msg)
-		m.contactModel, _ = m.contactModel.Update(msg)
+		homeModel, _ := m.homeModel.Update(msg)
+		m.homeModel = homeModel.(pages.HomeModel)
+		projectsModel, _ := m.projectsModel.Update(msg)
+		m.projectsModel = projectsModel.(pages.ProjectsModel)
+		projectDetailModel, _ := m.projectDetailModel.Update(msg)
+		m.projectDetailModel = projectDetailModel.(pages.ProjectDetailModel)
+		aboutModel, _ := m.aboutModel.Update(msg)
+		m.aboutModel = aboutModel.(pages.AboutModel)
+		contactModel, _ := m.contactModel.Update(msg)
+		m.contactModel = contactModel.(pages.ContactModel)
 		
 	case tea.KeyMsg:
 		switch msg.String() {
@@ -74,19 +78,23 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, tea.Quit
 		case "h":
 			m.currentPage = HomePage
-			m.homeModel, cmd = m.homeModel.Update(msg)
+			homeModel, _ := m.homeModel.Update(msg)
+		m.homeModel = homeModel.(pages.HomeModel)
 			return m, cmd
 		case "p":
 			m.currentPage = ProjectsPage
-			m.projectsModel, cmd = m.projectsModel.Update(msg)
+			projectsModel, _ := m.projectsModel.Update(msg)
+		m.projectsModel = projectsModel.(pages.ProjectsModel)
 			return m, cmd
 		case "a":
 			m.currentPage = AboutPage
-			m.aboutModel, cmd = m.aboutModel.Update(msg)
+			aboutModel, _ := m.aboutModel.Update(msg)
+		m.aboutModel = aboutModel.(pages.AboutModel)
 			return m, cmd
 		case "c":
 			m.currentPage = ContactPage
-			m.contactModel, cmd = m.contactModel.Update(msg)
+			contactModel, _ := m.contactModel.Update(msg)
+		m.contactModel = contactModel.(pages.ContactModel)
 			return m, cmd
 		case "tab":
 			// Cycle through pages
@@ -96,7 +104,8 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			// Go back to home from any page
 			if m.currentPage != HomePage {
 				m.currentPage = HomePage
-				m.homeModel, cmd = m.homeModel.Update(msg)
+				homeModel, _ := m.homeModel.Update(msg)
+		m.homeModel = homeModel.(pages.HomeModel)
 				return m, cmd
 			}
 		}
@@ -104,25 +113,30 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		// Handle page-specific navigation
 		switch m.currentPage {
 		case ProjectsPage:
-			m.projectsModel, cmd = m.projectsModel.Update(msg)
+			projectsModel, _ := m.projectsModel.Update(msg)
+		m.projectsModel = projectsModel.(pages.ProjectsModel)
 			// Check if we need to navigate to project detail
 			if m.projectsModel.SelectedProject() != nil {
 				m.currentPage = ProjectDetailPage
 				m.projectDetailModel.SetProject(*m.projectsModel.SelectedProject())
 			}
 		case ProjectDetailPage:
-			m.projectDetailModel, cmd = m.projectDetailModel.Update(msg)
+			projectDetailModel, _ := m.projectDetailModel.Update(msg)
+		m.projectDetailModel = projectDetailModel.(pages.ProjectDetailModel)
 			// Check if we need to go back to projects
 			if m.projectDetailModel.ShouldGoBack() {
 				m.currentPage = ProjectsPage
 				m.projectDetailModel.Reset()
 			}
 		case HomePage:
-			m.homeModel, cmd = m.homeModel.Update(msg)
+			homeModel, _ := m.homeModel.Update(msg)
+		m.homeModel = homeModel.(pages.HomeModel)
 		case AboutPage:
-			m.aboutModel, cmd = m.aboutModel.Update(msg)
+			aboutModel, _ := m.aboutModel.Update(msg)
+		m.aboutModel = aboutModel.(pages.AboutModel)
 		case ContactPage:
-			m.contactModel, cmd = m.contactModel.Update(msg)
+			contactModel, _ := m.contactModel.Update(msg)
+		m.contactModel = contactModel.(pages.ContactModel)
 		}
 	}
 	

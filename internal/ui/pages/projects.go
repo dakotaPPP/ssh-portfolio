@@ -32,7 +32,7 @@ func (m ProjectsModel) Init() tea.Cmd {
 	return func() tea.Msg {
 		projects, err := data.LoadProjects()
 		if err != nil {
-			return errorMsg{err.Error()}
+			return errorMsg(err.Error())
 		}
 		return projectsLoadedMsg{projects}
 	}
@@ -147,4 +147,3 @@ type projectsLoadedMsg struct {
 	projects []data.Project
 }
 
-type errorMsg string

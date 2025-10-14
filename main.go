@@ -9,13 +9,12 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"time"
 
 	"github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/ssh"
 	"github.com/charmbracelet/wish"
 	bm "github.com/charmbracelet/wish/bubbletea"
 	"github.com/charmbracelet/wish/logging"
-	"github.com/gliderlabs/ssh"
 	"ssh-portfolio/internal/ui"
 )
 
@@ -36,7 +35,7 @@ func main() {
 		wish.WithAddress(fmt.Sprintf("%s:%s", host, port)),
 		wish.WithHostKeyPath(hostKeyPath),
 		wish.WithMiddleware(
-			bm.Middleware(teaHandler),
+			bm.Middleware(bm.Handler(teaHandler)),
 			logging.Middleware(),
 		),
 	)

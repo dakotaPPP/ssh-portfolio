@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 	"ssh-portfolio/internal/data"
 	"ssh-portfolio/internal/ui/styles"
 )
@@ -76,7 +75,7 @@ func (m ProjectDetailModel) View() string {
 	}
 	
 	// Header
-	header := styles.Header.Render(m.project.Title)
+	_ = styles.Header.Render(m.project.Title)
 	
 	// Project details
 	var sections []string

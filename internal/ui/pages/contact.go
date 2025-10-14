@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 	"ssh-portfolio/internal/data"
 	"ssh-portfolio/internal/ui/styles"
 )

@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 	"ssh-portfolio/internal/data"
 	"ssh-portfolio/internal/ui/styles"
 )
@@ -31,7 +30,7 @@ func (m AboutModel) Init() tea.Cmd {
 	return func() tea.Msg {
 		content, err := data.LoadAbout()
 		if err != nil {
-			return errorMsg{err.Error()}
+			return errorMsg(err.Error())
 		}
 		return contentLoadedMsg{content}
 	}
@@ -131,4 +130,3 @@ type contentLoadedMsg struct {
 	content string
 }
 
-type errorMsg string
