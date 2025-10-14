@@ -1,0 +1,52 @@
+[
+  {
+    "id": "squidservers",
+    "title": "SquidServers - Self Hosting Solutions",
+    "shortDesc": "Minecraft server hosting serving 10,000+ users",
+    "tech": ["Go", "AWS CloudFront", "S3", "Electron", "Supabase", "Stripe"],
+    "links": {
+      "website": "https://squidservers.com"
+    },
+    "details": "Founded, developed, and managed a Minecraft server self-hosting solution, serving over 10,000 users. Engineered a global content delivery system using AWS CloudFront and Amazon S3 buckets for low-latency distribution and automatic updates. Designed and built a secure, scalable platform with a Go backend and an Electron desktop application to mitigate user IP exposure. Implemented unified user management with Supabase and managed subscriptions via Stripe."
+  },
+  {
+    "id": "yepai-climbs",
+    "title": "Yepai Climbs",
+    "shortDesc": "AI-powered climbing route grade prediction (1st Place TAMU TIDAL Hackathon 2025)",
+    "tech": ["Next.js", "Tailwind CSS", "FastAPI", "Cursor", "Supabase"],
+    "links": {
+      "website": "https://yepai.dev"
+    },
+    "details": "Developed an AI-powered web application that predicts climbing route grades by analyzing uploaded route photos and user-selected hold colors. Designed and built the full-stack application using Next.js, Tailwind CSS, FastAPI, Cursor, and Supabase. Managed the development team, overseeing project milestones and delegating tasks. Won 1st place at TAMU TIDAL Hackathon 2025."
+  },
+  {
+    "id": "math-teaching-system",
+    "title": "Multi-Agent Math Teaching System",
+    "shortDesc": "Three-tiered hierarchical agent architecture for automated math video generation",
+    "tech": ["Python", "FastAPI", "Docker", "LLMs", "Manim"],
+    "links": {
+      "github": "https://github.com/dakotaPPP/manim-text-to-video"
+    },
+    "details": "Designed and implemented a sophisticated, three-tiered hierarchical agent architecture (Orchestrator, Math Specialist, Manim Coding Agents) leveraging LLMs to process complex text input into video. Demonstrated expertise in automating complex, multi-stage workflows proving the ability to implement agentic AI-driven solutions. Built and deployed the system using FastAPI to create a scalable REST API endpoint, containerized with Docker."
+  },
+  {
+    "id": "mitre-attack-compiler",
+    "title": "MITRE ATT&CK Compiler for Qualys",
+    "shortDesc": "Automated vulnerability mapping to MITRE ATT&CK framework",
+    "tech": ["Python", "Qualys API", "CSV", "Security"],
+    "links": {
+      "github": "https://github.com/dakotaPPP/MITRE-ATTACK-Compiler-for-Qualys"
+    },
+    "details": "Developed a specialized Python script that automatically maps Qualys vulnerability data to the MITRE ATT&CK framework. Automated a critical security workflow by interacting with Qualys' REST API, implementing filtering to prioritize critical, high, and medium-severity vulnerabilities. Generated structured CSV reports from the processed data, helping security teams prioritize remediation efforts."
+  },
+  {
+    "id": "rescan-helper",
+    "title": "Rescan-Helper",
+    "shortDesc": "Automated vulnerability rescan management for Qualys platform",
+    "tech": ["Python", "Qualys API", "ServiceNow", "Automation"],
+    "links": {
+      "github": "https://github.com/dakotaPPP/rescan-helper"
+    },
+    "details": "Consolidates and optimizes the process of requesting vulnerability rescans (VITs and IPs) within the Qualys platform. Utilizes the Qualys API to manage scan requests and leverages automation for efficient ticket closure or status updates via ServiceNow webpage redirects. Streamlines manual security operations, improving the efficiency and speed of the vulnerability remediation lifecycle."
+  }
+]

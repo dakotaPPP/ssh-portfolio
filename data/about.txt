@@ -1,0 +1,47 @@
+# Dakota Pound - Resume
+
+## Contact Information
+- **Name:** Dakota Pound
+- **Phone:** +1 (432) 530-4754
+- **Email:** dakota.pound04@gmail.com
+- **Location:** Austin, TX, USA
+- **LinkedIn:** linkedin.com/in/dakota-pound
+- **GitHub:** github.com/dakotaPPP
+
+## Education
+**Texas A&M University - College Station**
+- Bachelor's, Computer Science - Minor: Cybersecurity
+- GPA: 3.892
+- Courses: Security Engineering, Software Security, Data Analytics for Cybersecurity, Applied Cryptography
+
+## Certifications
+- **AWS Certified Cloud Practitioner** - Amazon Web Services (July 2025)
+
+## Professional Experience
+
+### Entergy - Threat and Vulnerability Management - Student Intern
+**The Woodlands, TX, USA | June 2025 - Present**
+
+- Developed and deployed multiple Python tools to automate critical vulnerability management workflows
+- Integrated with the Qualys API to perform security gap analysis and manage an inventory of 20,000+ cloud agents and 40,000+ IPs
+- Engineered an end-to-end data pipeline using Power Automate and Power BI to process 1 million entries of weekly vulnerability scan data from Rapid7 InsightVM
+- Provided the CSO team with actionable insights and trend analysis
+- Implemented robust DevSecOps practices, including a CI/CD pipeline with GitHub Actions and comprehensive pytest unit tests
+
+### Entergy - Threat and Vulnerability Management - Student Intern
+**The Woodlands, TX, USA | June 2024 - November 2024**
+
+- Redesigned 2 legacy PowerShell scripts and developed 2 new Python programs to streamline existing security processes
+- Managed a complex ITSM environment using ServiceNow, contributing to system administration and process improvements
+- Delivered key project presentations to the Chief Information Security Officer (CISO) and spoke to a large cyber security department of ~150 people
+
+## Skills
+
+### Programming & Scripting
+Linux/Unix, Python, CI/CD, REST APIs, PowerShell, GitHub Actions, SQL, C/C++, PostgreSQL, Git, Tailwind CSS, React, Supabase, Next.js, Cursor, Claude Code
+
+### Cloud & Security Platforms
+AWS, Qualys (VR, WAS, EASM), Power BI, Power Automate, ServiceNow
+
+### Networking & Security
+Burp Suite, TCP/IP, Nmap, CTF, Metasploit, Vulnerability Management

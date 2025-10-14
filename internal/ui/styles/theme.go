@@ -1,0 +1,140 @@
+package styles
+
+import (
+	"github.com/charmbracelet/lipgloss"
+)
+
+// Color palette following terminal.shop aesthetic
+var (
+	// Background colors
+	Background = lipgloss.Color("#171717") // Near-black base
+	Border     = lipgloss.Color("#333333") // Dark gray borders
+	
+	// Text colors
+	TextPrimary = lipgloss.Color("#D0D0D0") // Soft white text
+	TextMuted   = lipgloss.Color("#888888") // Muted text
+	
+	// Accent colors
+	Accent     = lipgloss.Color("#38B2AC") // Teal for highlights
+	Success    = lipgloss.Color("#2ECC71") // Green for links/success
+	Warning    = lipgloss.Color("#F39C12") // Orange for warnings
+	Error      = lipgloss.Color("#E74C3C") // Red for errors
+)
+
+// Base styles
+var (
+	// Container styles
+	Container = lipgloss.NewStyle().
+			Padding(1, 2).
+			Border(lipgloss.RoundedBorder()).
+			BorderForeground(Border).
+			Background(Background).
+			Foreground(TextPrimary)
+
+	// Text styles
+	Title = lipgloss.NewStyle().
+		Foreground(Accent).
+		Bold(true).
+		MarginBottom(1)
+
+	Subtitle = lipgloss.NewStyle().
+			Foreground(TextMuted).
+			MarginBottom(1)
+
+	Body = lipgloss.NewStyle().
+		Foreground(TextPrimary)
+
+	// Navigation styles
+	NavItem = lipgloss.NewStyle().
+		Foreground(TextPrimary).
+		Padding(0, 1)
+
+	NavItemActive = lipgloss.NewStyle().
+			Foreground(Background).
+			Background(Accent).
+			Padding(0, 1)
+
+	// List styles
+	ListItem = lipgloss.NewStyle().
+		Foreground(TextPrimary).
+		Padding(0, 1)
+
+	ListItemActive = lipgloss.NewStyle().
+			Foreground(Background).
+			Background(Accent).
+			Padding(0, 1)
+
+	// Link styles
+	Link = lipgloss.NewStyle().
+		Foreground(Success).
+		Underline(true)
+
+	// Status styles
+	SuccessText = lipgloss.NewStyle().
+			Foreground(Success)
+
+	WarningText = lipgloss.NewStyle().
+			Foreground(Warning)
+
+	ErrorText = lipgloss.NewStyle().
+		Foreground(Error)
+
+	// ASCII art style
+	ASCIIArt = lipgloss.NewStyle().
+		Foreground(Accent).
+		Align(lipgloss.Center).
+		MarginBottom(2)
+)
+
+// Layout helpers
+var (
+	// Page layout
+	PageContainer = lipgloss.NewStyle().
+			Padding(1, 2).
+			MaxWidth(80).
+			Align(lipgloss.Center)
+
+	// Header styles
+	Header = lipgloss.NewStyle().
+		Foreground(Accent).
+		Bold(true).
+		Align(lipgloss.Center).
+		MarginBottom(2)
+
+	// Footer styles
+	Footer = lipgloss.NewStyle().
+		Foreground(TextMuted).
+		Align(lipgloss.Center).
+		MarginTop(2)
+
+	// Help text
+	HelpText = lipgloss.NewStyle().
+		Foreground(TextMuted).
+		Italic(true)
+)
+
+// Utility functions
+func CenterText(text string, width int) string {
+	return lipgloss.NewStyle().
+		Width(width).
+		Align(lipgloss.Center).
+		Render(text)
+}
+
+func CreateBorder(title string) string {
+	return lipgloss.NewStyle().
+		Border(lipgloss.RoundedBorder()).
+		BorderForeground(Border).
+		Padding(1, 2).
+		Render(title)
+}
+
+func CreateBox(content string) string {
+	return lipgloss.NewStyle().
+		Border(lipgloss.RoundedBorder()).
+		BorderForeground(Border).
+		Padding(1, 2).
+		Background(Background).
+		Foreground(TextPrimary).
+		Render(content)
+}
