@@ -1,0 +1,52 @@
+---
+globs: go.mod,go.sum,Dockerfile,fly.toml
+description: Dependency management and deployment guidelines
+---
+
+# Dependency Management & Deployment
+
+## Go Modules
+Follow the pattern in [go.mod](mdc:go.mod):
+
+- Use **Go modules** for dependency management
+- **Version-lock dependencies** for deterministic builds
+- Keep **minimal dependencies** - prefer standard library
+- Use **stable, well-maintained** third-party libraries
+- Update dependencies **regularly** for security patches
+
+## Dependency Guidelines
+- **Audit dependencies** for security vulnerabilities
+- Use **go mod tidy** to clean up unused dependencies
+- Document **why** each dependency is needed
+- Prefer **small, focused** libraries over large frameworks
+- Use **replace directives** for local development when needed
+
+## Build & Deployment
+Follow the patterns in [Dockerfile](mdc:Dockerfile) and [fly.toml](mdc:fly.toml):
+
+- Use **multi-stage Docker builds** for smaller images
+- Implement **health checks** in containers
+- Use **environment variables** for configuration
+- Follow **12-factor app** principles
+- Implement **graceful shutdown** handling
+
+## CI/CD Integration
+- Use **golangci-lint** for code quality checks
+- Run **go fmt** and **goimports** for formatting
+- Execute **tests** and **benchmarks** in CI
+- Use **security scanning** tools
+- Implement **automated deployment** pipelines
+
+## Development Tools
+- Use **goimports** for import management
+- Use **gofmt** for code formatting
+- Use **go vet** for static analysis
+- Use **go mod verify** for dependency integrity
+- Use **go test -race** for race condition detection
+
+## Production Considerations
+- Use **proper logging** levels (debug, info, warn, error)
+- Implement **metrics collection** for monitoring
+- Use **structured configuration** management
+- Implement **backup and recovery** procedures
+- Monitor **resource usage** and performance

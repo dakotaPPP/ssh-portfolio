@@ -1,0 +1,45 @@
+---
+alwaysApply: true
+description: Documentation standards and GoDoc conventions
+---
+
+# Documentation Standards
+
+## GoDoc Comments
+- Document **all public functions** with GoDoc-style comments
+- Start comments with the function name: `// LoadProjects loads projects from JSON file`
+- Use **complete sentences** ending with periods
+- Document **parameters and return values** when not obvious
+
+## Package Documentation
+- Add **package-level comments** explaining the package purpose
+- Document **package-level variables** and constants
+- Use **examples** to demonstrate usage patterns
+- Keep documentation **concise but complete**
+
+## Code Comments
+- Use **inline comments** for complex logic
+- Explain **why**, not **what** the code does
+- Comment **non-obvious algorithms** and business rules
+- Use **TODO comments** for future improvements
+
+## README Standards
+- Maintain **clear README.md** with setup instructions
+- Document **API endpoints** and usage examples
+- Include **architecture diagrams** when helpful
+- Provide **troubleshooting guides** for common issues
+
+## Project Documentation
+- Keep [README.md](mdc:README.md) up to date with current features
+- Document **deployment procedures** and configuration
+- Include **development setup** instructions
+- Maintain **changelog** for version tracking
+
+## Example Documentation Pattern
+```go
+// LoadProjects loads projects from the JSON file and returns them as a slice.
+// It returns an error if the file cannot be read or parsed.
+func LoadProjects() ([]Project, error) {
+    // implementation
+}
+```

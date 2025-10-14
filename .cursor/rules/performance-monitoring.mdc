@@ -1,0 +1,48 @@
+---
+globs: *.go
+description: Performance monitoring and observability guidelines
+---
+
+# Performance & Observability
+
+## Logging Standards
+- Use **structured logging** with consistent fields
+- Include **request IDs** and trace context in logs
+- Use appropriate **log levels** (info, warn, error)
+- Log **important events** and state changes
+
+## Performance Monitoring
+- **Profile before optimizing** - measure first
+- Use **benchmarks** to track performance regressions
+- Monitor **memory allocations** and GC pressure
+- Track **response times** for user interactions
+
+## Error Tracking
+- Log **errors with context** using wrapped errors
+- Include **stack traces** for debugging
+- Track **error rates** and patterns
+- Implement **alerting** for critical errors
+
+## Resource Management
+- Monitor **goroutine usage** and leaks
+- Track **file descriptor** usage
+- Monitor **memory usage** per session
+- Implement **connection limits** and timeouts
+
+## Observability Integration
+- Consider **OpenTelemetry** for distributed tracing
+- Use **metrics** for key performance indicators
+- Implement **health checks** for monitoring
+- Track **user interactions** and usage patterns
+
+## SSH-Specific Monitoring
+- Monitor **connection counts** and duration
+- Track **authentication attempts** and failures
+- Log **session activities** for security auditing
+- Monitor **terminal resize** events and performance
+
+## Performance Best Practices
+- Use **connection pooling** for external resources
+- Implement **caching** for frequently accessed data
+- Use **context cancellation** for long operations
+- Avoid **blocking operations** in the main thread

@@ -1,0 +1,47 @@
+---
+globs: internal/ui/**/*.go
+description: Bubble Tea UI patterns and conventions for this project
+---
+
+# Bubble Tea UI Patterns
+
+## Model Structure
+Follow the established pattern in [model.go](mdc:internal/ui/model.go):
+
+```go
+type Model struct {
+    // State fields
+    currentPage PageType
+    width       int
+    height      int
+    
+    // Sub-models for different pages
+    homeModel         pages.HomeModel
+    projectsModel     pages.ProjectsModel
+    // ... other page models
+}
+```
+
+## Page Models
+Each page model should implement the Bubble Tea interface:
+- `Init() tea.Cmd` - Initialize the model
+- `Update(msg tea.Msg) (tea.Model, tea.Cmd)` - Handle messages
+- `View() string` - Render the UI
+
+## Message Handling
+- Handle `tea.WindowSizeMsg` to update dimensions
+- Handle `tea.KeyMsg` for keyboard input
+- Use type switches for different message types
+- Return appropriate commands for side effects
+
+## Navigation Pattern
+- Use `PageType` enum for page identification
+- Implement keyboard shortcuts (h=home, p=projects, etc.)
+- Handle page transitions in the main model's Update method
+- Pass window size updates to all page models
+
+## Styling
+- Use [styles/theme.go](mdc:internal/ui/styles/theme.go) for consistent styling
+- Apply `lipgloss` styles for layout and formatting
+- Center content using container styles with width/height
+- Use `lipgloss.JoinVertical` for combining sections

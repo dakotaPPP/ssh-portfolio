@@ -1,0 +1,56 @@
+---
+globs: *_test.go,**/test/**/*.go
+description: Testing standards and patterns for Go code
+---
+
+# Testing Standards
+
+## Test Structure
+- Use **table-driven tests** for multiple test cases
+- Name test functions: `TestFunctionName_Scenario_ExpectedResult`
+- Use **parallel execution** with `t.Parallel()` for unit tests
+- Separate **fast unit tests** from slower integration tests
+
+## Test Organization
+- Place tests in the same package as the code being tested
+- Use `test/` directory for test utilities, mocks, and integration tests
+- Create **test helpers** for common setup/teardown operations
+- Use **test fixtures** for consistent test data
+
+## Mocking Strategy
+- **Mock external interfaces** cleanly using generated or handwritten mocks
+- Use interfaces to enable easy mocking
+- Mock file system operations, network calls, and external APIs
+- Test error conditions and edge cases
+
+## Coverage Requirements
+- Ensure **test coverage** for every exported function
+- Use `go test -cover` to measure coverage
+- Aim for high coverage on business logic
+- Focus on **behavioral testing** over implementation details
+
+## Test Data
+- Use [data/projects.json](mdc:data/projects.json) for consistent test data
+- Create test-specific data files when needed
+- Use factories for creating test objects
+- Avoid hardcoded test data in test functions
+
+## Example Test Pattern
+```go
+func TestLoadProjects(t *testing.T) {
+    tests := []struct {
+        name    string
+        wantErr bool
+    }{
+        {"valid file", false},
+        {"missing file", true},
+    }
+    
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            t.Parallel()
+            // test implementation
+        })
+    }
+}
+```

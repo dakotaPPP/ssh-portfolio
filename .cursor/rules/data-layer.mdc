@@ -1,0 +1,52 @@
+---
+globs: internal/data/**/*.go,data/**/*
+description: Data access layer patterns and file handling
+---
+
+# Data Access Layer
+
+## File Structure
+The data layer follows this pattern from [loader.go](mdc:internal/data/loader.go):
+
+- **Static data files** in `data/` directory
+- **JSON files** for structured data ([projects.json](mdc:data/projects.json))
+- **Text files** for content ([about.txt](mdc:data/about.txt))
+- **Go structs** with proper JSON tags for data models
+
+## Data Models
+Define clear data structures with proper JSON tags:
+
+```go
+type Project struct {
+    ID       string            `json:"id"`
+    Title    string            `json:"title"`
+    ShortDesc string           `json:"shortDesc"`
+    Tech     []string          `json:"tech"`
+    Links    map[string]string `json:"links"`
+    Details  string            `json:"details"`
+}
+```
+
+## File Operations
+- Use **os.ReadFile** instead of deprecated `ioutil.ReadFile`
+- Implement **proper error handling** for file operations
+- Use **defer** for resource cleanup
+- Handle **file not found** scenarios gracefully
+
+## Data Loading Functions
+- Create **focused functions** for each data type
+- Return **structured data** with proper error handling
+- Use **consistent naming**: `LoadX()`, `GetX()`
+- Implement **caching** for frequently accessed data
+
+## Error Handling
+- Wrap file operation errors with context
+- Return **nil slices** for empty results, not empty slices
+- Use **sentinel errors** for specific error conditions
+- Log errors appropriately without exposing internals
+
+## Future Enhancements
+- Consider **database integration** for dynamic data
+- Implement **data validation** for JSON structures
+- Add **data versioning** for schema changes
+- Use **interfaces** for data access to enable testing

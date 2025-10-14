@@ -1,0 +1,45 @@
+---
+globs: main.go,**/ssh/**/*.go
+description: SSH server security and configuration guidelines
+---
+
+# SSH Server Security
+
+## Host Key Management
+Follow the pattern in [main.go](mdc:main.go) for host key generation:
+
+- Generate **2048-bit RSA keys** minimum
+- Store keys with **0600 permissions** (owner read/write only)
+- Use **secure random generation** with `crypto/rand`
+- Implement proper **key rotation** strategy
+
+## Server Configuration
+- Use **non-standard ports** for development (2222 vs 22)
+- Bind to **0.0.0.0** for accessibility but restrict in production
+- Implement **connection limits** and rate limiting
+- Use **middleware** for logging and monitoring
+
+## Security Best Practices
+- **Validate all user inputs** before processing
+- Implement **session timeouts** and connection limits
+- Use **secure defaults** for all configuration
+- Log **security events** and connection attempts
+- Implement **access controls** and authentication
+
+## Error Handling
+- **Never expose sensitive information** in error messages
+- Log errors securely without exposing internals
+- Use **graceful degradation** for non-critical failures
+- Implement **circuit breakers** for external dependencies
+
+## Resource Management
+- **Limit memory usage** per session
+- Implement **connection pooling** if needed
+- Use **context cancellation** for long-running operations
+- Monitor **resource usage** and implement alerts
+
+## Deployment Security
+- Use **Docker** for containerized deployment
+- Implement **health checks** and monitoring
+- Use **environment variables** for sensitive configuration
+- Follow **principle of least privilege** for file permissions

@@ -1,0 +1,42 @@
+---
+globs: *.go
+description: Go coding best practices and conventions
+---
+
+# Go Best Practices
+
+## Error Handling
+- **Always check and handle errors explicitly**
+- Use wrapped errors for traceability: `fmt.Errorf("context: %w", err)`
+- Never ignore errors with `_`
+- Return errors as the last return value
+
+## Function Design
+- Write **short, focused functions** with single responsibility
+- Use **meaningful names** that describe what the function does
+- Keep functions under 50 lines when possible
+- Use **table-driven tests** for multiple test cases
+
+## Resource Management
+- **Defer closing resources** to avoid leaks
+- Use `defer file.Close()` for file operations
+- Handle context cancellation properly
+- Use `context.Context` for request-scoped values and timeouts
+
+## Concurrency
+- Use **goroutines safely** with proper synchronization
+- Guard shared state with channels or sync primitives
+- Implement **goroutine cancellation** using context propagation
+- Avoid race conditions by design
+
+## Security
+- Apply **input validation** rigorously on external inputs
+- Use secure defaults for configuration
+- Implement proper **permission boundaries**
+- Sanitize user inputs before processing
+
+## Performance
+- Minimize **allocations** and avoid premature optimization
+- Use **benchmarks** to track performance regressions
+- Profile before tuning performance-critical code
+- Prefer composition over reflection when possible

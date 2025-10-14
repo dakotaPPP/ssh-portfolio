@@ -1,0 +1,28 @@
+---
+alwaysApply: true
+description: Go architecture and project structure guidelines
+---
+
+# Go Architecture & Project Structure
+
+## Project Layout Standards
+This SSH portfolio follows Clean Architecture principles with clear separation of concerns:
+
+- **cmd/**: Application entrypoints (currently [main.go](mdc:main.go))
+- **internal/**: Core application logic not exposed externally
+  - **internal/data/**: Data access layer ([loader.go](mdc:internal/data/loader.go))
+  - **internal/ui/**: User interface layer with Bubble Tea models
+- **data/**: Static data files ([projects.json](mdc:data/projects.json), [about.txt](mdc:data/about.txt))
+- **pkg/**: Shared utilities (none currently, but use for reusable components)
+
+## Architecture Patterns
+- **Clean Architecture**: Separate concerns into distinct layers
+- **Interface-driven development**: Define interfaces for external dependencies
+- **Dependency injection**: Pass dependencies through constructors
+- **Composition over inheritance**: Use small, focused interfaces
+
+## Code Organization
+- Group related functionality by feature when it improves cohesion
+- Keep business logic decoupled from framework-specific code
+- Use explicit dependency injection rather than global state
+- Prefer small, single-responsibility functions

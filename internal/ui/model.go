@@ -1,3 +1,5 @@
+// Package ui provides the user interface layer for the SSH portfolio application.
+// It implements Bubble Tea models for different pages and handles navigation between them.
 package ui
 
 import (
@@ -61,16 +63,35 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.height = msg.Height
 		
 		// Update all page models with new dimensions
-		homeModel, _ := m.homeModel.Update(msg)
+		homeModel, cmd := m.homeModel.Update(msg)
 		m.homeModel = homeModel.(pages.HomeModel)
-		projectsModel, _ := m.projectsModel.Update(msg)
+		if cmd != nil {
+			// Handle any commands from home model
+		}
+		
+		projectsModel, cmd := m.projectsModel.Update(msg)
 		m.projectsModel = projectsModel.(pages.ProjectsModel)
-		projectDetailModel, _ := m.projectDetailModel.Update(msg)
+		if cmd != nil {
+			// Handle any commands from projects model
+		}
+		
+		projectDetailModel, cmd := m.projectDetailModel.Update(msg)
 		m.projectDetailModel = projectDetailModel.(pages.ProjectDetailModel)
-		aboutModel, _ := m.aboutModel.Update(msg)
+		if cmd != nil {
+			// Handle any commands from project detail model
+		}
+		
+		aboutModel, cmd := m.aboutModel.Update(msg)
 		m.aboutModel = aboutModel.(pages.AboutModel)
-		contactModel, _ := m.contactModel.Update(msg)
+		if cmd != nil {
+			// Handle any commands from about model
+		}
+		
+		contactModel, cmd := m.contactModel.Update(msg)
 		m.contactModel = contactModel.(pages.ContactModel)
+		if cmd != nil {
+			// Handle any commands from contact model
+		}
 		
 	case tea.KeyMsg:
 		switch msg.String() {
@@ -78,23 +99,23 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, tea.Quit
 		case "h":
 			m.currentPage = HomePage
-			homeModel, _ := m.homeModel.Update(msg)
-		m.homeModel = homeModel.(pages.HomeModel)
+			homeModel, cmd := m.homeModel.Update(msg)
+			m.homeModel = homeModel.(pages.HomeModel)
 			return m, cmd
 		case "p":
 			m.currentPage = ProjectsPage
-			projectsModel, _ := m.projectsModel.Update(msg)
-		m.projectsModel = projectsModel.(pages.ProjectsModel)
+			projectsModel, cmd := m.projectsModel.Update(msg)
+			m.projectsModel = projectsModel.(pages.ProjectsModel)
 			return m, cmd
 		case "a":
 			m.currentPage = AboutPage
-			aboutModel, _ := m.aboutModel.Update(msg)
-		m.aboutModel = aboutModel.(pages.AboutModel)
+			aboutModel, cmd := m.aboutModel.Update(msg)
+			m.aboutModel = aboutModel.(pages.AboutModel)
 			return m, cmd
 		case "c":
 			m.currentPage = ContactPage
-			contactModel, _ := m.contactModel.Update(msg)
-		m.contactModel = contactModel.(pages.ContactModel)
+			contactModel, cmd := m.contactModel.Update(msg)
+			m.contactModel = contactModel.(pages.ContactModel)
 			return m, cmd
 		case "tab":
 			// Cycle through pages
@@ -104,8 +125,8 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			// Go back to home from any page
 			if m.currentPage != HomePage {
 				m.currentPage = HomePage
-				homeModel, _ := m.homeModel.Update(msg)
-		m.homeModel = homeModel.(pages.HomeModel)
+				homeModel, cmd := m.homeModel.Update(msg)
+				m.homeModel = homeModel.(pages.HomeModel)
 				return m, cmd
 			}
 		}
@@ -113,30 +134,45 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		// Handle page-specific navigation
 		switch m.currentPage {
 		case ProjectsPage:
-			projectsModel, _ := m.projectsModel.Update(msg)
-		m.projectsModel = projectsModel.(pages.ProjectsModel)
+			projectsModel, cmd := m.projectsModel.Update(msg)
+			m.projectsModel = projectsModel.(pages.ProjectsModel)
 			// Check if we need to navigate to project detail
 			if m.projectsModel.SelectedProject() != nil {
 				m.currentPage = ProjectDetailPage
 				m.projectDetailModel.SetProject(*m.projectsModel.SelectedProject())
 			}
+			if cmd != nil {
+				// Handle any commands from projects model
+			}
 		case ProjectDetailPage:
-			projectDetailModel, _ := m.projectDetailModel.Update(msg)
-		m.projectDetailModel = projectDetailModel.(pages.ProjectDetailModel)
+			projectDetailModel, cmd := m.projectDetailModel.Update(msg)
+			m.projectDetailModel = projectDetailModel.(pages.ProjectDetailModel)
 			// Check if we need to go back to projects
 			if m.projectDetailModel.ShouldGoBack() {
 				m.currentPage = ProjectsPage
 				m.projectDetailModel.Reset()
 			}
+			if cmd != nil {
+				// Handle any commands from project detail model
+			}
 		case HomePage:
-			homeModel, _ := m.homeModel.Update(msg)
-		m.homeModel = homeModel.(pages.HomeModel)
+			homeModel, cmd := m.homeModel.Update(msg)
+			m.homeModel = homeModel.(pages.HomeModel)
+			if cmd != nil {
+				// Handle any commands from home model
+			}
 		case AboutPage:
-			aboutModel, _ := m.aboutModel.Update(msg)
-		m.aboutModel = aboutModel.(pages.AboutModel)
+			aboutModel, cmd := m.aboutModel.Update(msg)
+			m.aboutModel = aboutModel.(pages.AboutModel)
+			if cmd != nil {
+				// Handle any commands from about model
+			}
 		case ContactPage:
-			contactModel, _ := m.contactModel.Update(msg)
-		m.contactModel = contactModel.(pages.ContactModel)
+			contactModel, cmd := m.contactModel.Update(msg)
+			m.contactModel = contactModel.(pages.ContactModel)
+			if cmd != nil {
+				// Handle any commands from contact model
+			}
 		}
 	}
 	

@@ -1,3 +1,5 @@
+// Package pages contains individual page models for the SSH portfolio application.
+// Each page implements the Bubble Tea Model interface for handling user interactions.
 package pages
 
 import (
