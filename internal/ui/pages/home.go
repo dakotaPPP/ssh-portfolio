@@ -84,8 +84,9 @@ Navigation Commands:
   a  - About (resume)
   c  - Contact
   q  - Quit
-  Tab - Cycle through pages
-  Esc - Return to home
+  Tab - Cycle forward through main sections
+  Shift+Tab - Cycle backward through main sections
+  Esc - Return to previous page (or home)
 `
 
 	// Combine all sections

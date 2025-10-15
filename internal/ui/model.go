@@ -142,12 +142,38 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.contactModel = contactModel.(pages.ContactModel)
 			return m, cmd
 		case "tab":
-			// Cycle through pages
-			m.currentPage = (m.currentPage + 1) % 5
+			// Cycle through main pages (Home, Projects, About, Contact)
+			switch m.currentPage {
+			case HomePage:
+				m.currentPage = ProjectsPage
+			case ProjectsPage:
+				m.currentPage = AboutPage
+			case AboutPage:
+				m.currentPage = ContactPage
+			case ContactPage:
+				m.currentPage = HomePage
+			}
+			return m, nil
+		case "shift+tab":
+			// Cycle backwards through main pages
+			switch m.currentPage {
+			case HomePage:
+				m.currentPage = ContactPage
+			case ProjectsPage:
+				m.currentPage = HomePage
+			case AboutPage:
+				m.currentPage = ProjectsPage
+			case ContactPage:
+				m.currentPage = AboutPage
+			}
 			return m, nil
 		case "esc":
-			// Go back to home from any page
-			if m.currentPage != HomePage {
+			// Go back to home from any page, except project detail goes back to projects
+			if m.currentPage == ProjectDetailPage {
+				m.currentPage = ProjectsPage
+				m.projectDetailModel.Reset()
+				return m, nil
+			} else if m.currentPage != HomePage {
 				m.currentPage = HomePage
 				homeModel, cmd := m.homeModel.Update(msg)
 				m.homeModel = homeModel.(pages.HomeModel)
@@ -160,8 +186,8 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case ProjectsPage:
 			projectsModel, cmd := m.projectsModel.Update(msg)
 			m.projectsModel = projectsModel.(pages.ProjectsModel)
-			// Check if we need to navigate to project detail
-			if m.projectsModel.SelectedProject() != nil {
+			// Check if we need to navigate to project detail (only on Enter key)
+			if msg.String() == "enter" && m.projectsModel.SelectedProject() != nil {
 				m.currentPage = ProjectDetailPage
 				m.projectDetailModel.SetProject(*m.projectsModel.SelectedProject())
 			}
