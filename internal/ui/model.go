@@ -146,8 +146,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			switch m.currentPage {
 			case HomePage:
 				m.currentPage = ProjectsPage
+				return m, m.projectsModel.Init() // Trigger data loading
 			case ProjectsPage:
 				m.currentPage = AboutPage
+				return m, m.aboutModel.Init() // Trigger data loading
 			case AboutPage:
 				m.currentPage = ContactPage
 			case ContactPage:
@@ -163,8 +165,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.currentPage = HomePage
 			case AboutPage:
 				m.currentPage = ProjectsPage
+				return m, m.projectsModel.Init() // Trigger data loading
 			case ContactPage:
 				m.currentPage = AboutPage
+				return m, m.aboutModel.Init() // Trigger data loading
 			}
 			return m, nil
 		case "esc":

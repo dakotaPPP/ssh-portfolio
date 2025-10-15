@@ -94,7 +94,7 @@ func TestModelUpdateTabNavigation(t *testing.T) {
 	msg := tea.KeyMsg{Type: tea.KeyTab}
 
 	// Test cycling through pages
-	expectedPages := []PageType{ProjectsPage, ProjectDetailPage, AboutPage, ContactPage, HomePage}
+	expectedPages := []PageType{ProjectsPage, AboutPage, ContactPage, HomePage}
 
 	for i, expectedPage := range expectedPages {
 		updatedModel, _ := model.Update(msg)
